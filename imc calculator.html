@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora IMC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Font Awesome para os ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #151c2e;
+      color: #fff;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-around;
+      padding: 50px;
+      flex-wrap: wrap;
+    }
+
+    .calculadora {
+      background-color: #4E505B;
+      padding: 31px;
+      border-radius: 4px;
+      width: 250px;
+    }
+
+    h2 {
+      border-bottom: 2px solid #20e37c;
+      padding-bottom: 5px;
+    }
+
+    .campo {
+      margin: 20px 0;
+    }
+
+    .campo label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      background-color: #a3add1;
+      padding: 10px;
+      border-radius: 5px;
+      justify-content: space-between;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .input-wrapper span {
+      margin-left: 10px;
+      font-weight: bold;
+    }
+
+    button {
+      width: 100%;
+      background-color: #20e37c;
+      color: #fff;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1bc16b;
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background-color: #ccc;
+      margin: 20px 0;
+    }
+
+    .resultado {
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .imc-valor {
+      font-size: 22px;
+      font-weight: bold;
+      color: #20e37c;
+    }
+
+    .resultado-texto {
+      margin-top: 10px;
+    }
+
+    .tabela {
+      max-width: 750px;
+      margin-top: 7px;
+    }
+
+    table {
+      width: 90%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 7px;
+      border-bottom: 1px solid #444;
+      text-align: left;
+    }
+
+    th.verde {
+      color: #20e37c;
+      border-bottom: 2px solid #20e37c;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .tabela {
+        margin-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+<title>Fonte personalizada</title>
+
+  <!-- Link da fonte do Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <div class="container">
+    <div class="calculadora">
+      <h2>Calculadora - IMC</h2>
+
+      <div class="campo">
+        <label for="peso"><i class="fa-solid fa-weight-scale"></i> Peso em kg</label>
+        <div class="input-wrapper">
+          <input type="number" id="peso" placeholder="50">
+          <span>Kg</span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="altura"><i class="fa-solid fa-ruler-vertical"></i> Altura em metros</label>
+        <div class="input-wrapper">
+          <input type="number" step="0.01" id="altura" placeholder="1.55">
+          <span>m</span>
+        </div>
+      </div>
+
+      <button onclick="calcularIMC()">Calcular</button> 
+
+      <hr>
+
+      <div class="resultado" id="resultado">
+        <!-- Resultado do IMC aparece aqui -->
+      </div>
+
+      <hr>
+    </div>
+
+    <div class="tabela">
+      <p> Tabela usada para classificar o resultado do cálculo do IMC (Índice de Massa Corporal).</p>
+      <p>Segue os critérios da Organização Mundial da Saúde (OMS). Ela relaciona o valor do IMC com a faixa de classificação de peso:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>IMC (kg/m²)</th>
+            <th class="verde">Classificação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Menor que 18,5</td><td>Abaixo do peso</td></tr>
+          <tr><td>18,5 – 24,9</td><td>Peso normal</td></tr>
+          <tr><td>25 – 29,9</td><td>Sobrepeso</td></tr>
+          <tr><td>30 – 34,9</td><td>Obesidade grau I</td></tr>
+          <tr><td>35 – 39,9</td><td>Obesidade grau II</td></tr>
+          <tr><td>40 ou mais</td><td>Obesidade grau III</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+function calcularIMC() {
+  const peso = parseFloat(document.getElementById('peso').value);
+  const altura = parseFloat(document.getElementById('altura').value);
+  const resultado = document.getElementById('resultado');
+
+  if (!peso || !altura || peso <= 0 || altura <= 0) {
+    resultado.innerHTML = `<span style="color: red;">Preencha os campos corretamente.</span>`;
+    return;
+  }
+
+  const imc = peso / (altura * altura);
+  let classificacao = "";
+
+  if (imc < 18.5) {
+    classificacao = "Você está abaixo do peso!";
+  } else if (imc < 25) {
+    classificacao = "Você está no peso ideal!";
+  } else if (imc < 30) {
+    classificacao = "Você está com sobrepeso!";
+  } else if (imc < 35) {
+    classificacao = "Você está com obesidade I";
+  } else if (imc < 40) {
+    classificacao = "Você está com obesidade II";
+  } else {
+    classificacao = "Você está com obesidade III";
+  }
+
+  resultado.innerHTML = `
+  
+    <div style="color:#00ff88; font-size: 22px;">${imc.toFixed(2)}</div>
+    <div style="margin-top: 5px; color: #fff;">${classificacao}</div>
+  `;
+}
+  </script>
+
+</body>
+</html>
